@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const http = require('node:http');
 const fs = require('node:fs');
@@ -30,7 +30,7 @@ function createHandler(revision) {
     if (!Number.isInteger(score) || score < 0 || score > 100) {
       return json(response, 400, { error: 'INVALID_SCORE' });
     }
-    return json(response, 200, { score, passed: score >= 60 });
+    return json(response, 200, { score, passed: score > 60 });
   };
 }
 
@@ -45,3 +45,4 @@ if (require.main === module) {
     console.log('Grade API: http://127.0.0.1:' + server.address().port + '/health');
   });
 }
+
